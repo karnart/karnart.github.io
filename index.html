@@ -180,6 +180,7 @@
     .video-shell h2 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); margin-bottom: 28px; }
     .video-player { position: relative; width: 100%; aspect-ratio: 16/9; background: #1a1a1a; border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); }
     .video-player video { width: 100%; height: 100%; object-fit: contain; }
+    .h_iframe-aparat_embed_frame{position:relative;}.h_iframe-aparat_embed_frame .ratio{display:block;width:100%;height:auto;}.h_iframe-aparat_embed_frame iframe{position:absolute;top:0;left:0;width:100%;height:100%;}
     .watch-youtube-btn { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; padding: 12px 24px; background: #FF0000; color: #fff; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 1rem; transition: transform .2s, box-shadow .2s; }
     .watch-youtube-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255,0,0,.35); }
     @media (min-width: 901px) {
@@ -753,13 +754,8 @@
 
     <section class="wrap video-section reveal" aria-label="ویدیو معرفی">
       <div class="video-shell">
-        <div class="video-player">
-          <!-- لینک ویدیو را اینجا بذار -->
-          <video controls preload="metadata" playsinline>
-            <source src="" type="video/mp4">
-          </video>
-        </div>
-        <a class="watch-youtube-btn" href="https://www.youtube.com/" target="_blank" rel="noopener">
+        <div class="h_iframe-aparat_embed_frame"><span style="display: block;padding-top: 57%"></span><iframe src="https://www.aparat.com/video/video/embed/videohash/hhzttx3/vt/frame" allowFullScreen="true" webkitallowfullscreen="true" mozallowfullscreen="true"></iframe></div>
+        <a class="watch-youtube-btn" href="https://www.youtube.com/watch?v=5NIP2-Bziyk" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12z"/></svg>
           <span data-i18n="watchYoutube">تماشا در یوتیوب</span>
         </a>
@@ -1401,6 +1397,10 @@
           if (dict[key]) node.setAttribute('placeholder', dict[key]);
         });
         switchButton.textContent = labels[code];
+        var videoSection = document.querySelector('.video-section');
+        var watchBtn = document.querySelector('.watch-youtube-btn');
+        if (videoSection) videoSection.style.display = code === 'fa' ? '' : 'none';
+        if (watchBtn) watchBtn.href = code === 'fa' ? 'https://www.youtube.com/watch?v=5NIP2-Bziyk' : 'https://www.youtube.com/';
         updateCalculator();
         switchButton.setAttribute('aria-label', code === 'fa' ? 'تغییر زبان' : code === 'ar' ? 'تغيير اللغة' : 'Change language');
         try {
